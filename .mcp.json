@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agent-harness": {
+      "command": "./target/release/harness",
+      "env": {
+        "HARNESS_CONFIG": "./harness.toml"
+      }
+    }
+  }
+}

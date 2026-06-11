@@ -1,0 +1,35 @@
+version = "1.0"
+
+[world]
+name = "dev-harness"
+working_dir = "."
+
+[tasks.triage]
+description = "Read-only investigation — search code, read files, inspect git history"
+tools = ["search", "read_file", "git_log", "git_diff"]
+
+[tasks.triage.policy]
+allow_write = false
+paths_whitelist = []
+require_approval = []
+max_steps = 15
+
+[tasks.refactor]
+description = "Read + write source and tests, with approval gate on writes"
+tools = ["search", "read_file", "write_file", "shell", "git_log", "git_diff"]
+
+[tasks.refactor.policy]
+allow_write = true
+paths_whitelist = ["src/", "tests/"]
+require_approval = ["write_file"]
+max_steps = 30
+
+[tasks.review]
+description = "Code review — read-only access"
+tools = ["search", "read_file", "git_log", "git_diff"]
+
+[tasks.review.policy]
+allow_write = false
+paths_whitelist = []
+require_approval = []
+max_steps = 20
